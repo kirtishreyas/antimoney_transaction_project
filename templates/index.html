@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AML Prediction System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f4e79;
+        }
+
+        .row {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1f4e79;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #163a5c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Anti-Money Laundering Prediction</h1>
+
+        <form action="/predict" method="POST">
+            <div class="row">
+                <label>Time</label>
+                <input type="text" name="Time" placeholder="Example: 14:30:00" required>
+            </div>
+
+            <div class="row">
+                <label>Date</label>
+                <input type="text" name="Date" placeholder="Example: 2024-08-20" required>
+            </div>
+
+            <div class="row">
+                <label>Amount</label>
+                <input type="number" step="any" name="Amount" required>
+            </div>
+
+            <div class="row">
+                <label>Payment Currency</label>
+                <input type="text" name="Payment_currency" required>
+            </div>
+
+            <div class="row">
+                <label>Received Currency</label>
+                <input type="text" name="Received_currency" required>
+            </div>
+
+            <div class="row">
+                <label>Sender Bank Location</label>
+                <input type="text" name="Sender_bank_location" required>
+            </div>
+
+            <div class="row">
+                <label>Receiver Bank Location</label>
+                <input type="text" name="Receiver_bank_location" required>
+            </div>
+
+            <div class="row">
+                <label>Payment Type</label>
+                <input type="text" name="Payment_type" required>
+            </div>
+
+            <div class="row">
+                <label>Is Cross Border (0 or 1)</label>
+                <input type="number" name="is_cross_border" min="0" max="1" required>
+            </div>
+
+            <div class="row">
+                <label>Is Currency Mismatch (0 or 1)</label>
+                <input type="number" name="is_currency_mismatch" min="0" max="1" required>
+            </div>
+
+            <div class="row">
+                <label>Is High Amount (0 or 1)</label>
+                <input type="number" name="is_high_amount" min="0" max="1" required>
+            </div>
+
+            <div class="row">
+                <label>Location Match (0 or 1)</label>
+                <input type="number" name="location_match" min="0" max="1" required>
+            </div>
+
+            <div class="row">
+                <label>Currency Match (0 or 1)</label>
+                <input type="number" name="currency_match" min="0" max="1" required>
+            </div>
+
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+</body>
+</html>

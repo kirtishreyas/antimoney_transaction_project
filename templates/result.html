@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AML Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 50%;
+            margin: 60px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #1f4e79;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: #eef4fa;
+            border-radius: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 12px 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #1f4e79;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: #163a5c;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prediction Result</h1>
+
+        {% if error %}
+            <p class="error">Error: {{ error }}</p>
+        {% else %}
+            <div class="result-box">
+                <p><strong>Fraud Prediction:</strong> {{ fraud_prediction }} ({{ fraud_value }})</p>
+                <p><strong>Laundering Type Prediction:</strong> {{ laundering_type }}</p>
+                <p><strong>Risk Score Prediction:</strong> {{ risk_score }}</p>
+            </div>
+        {% endif %}
+
+        <a href="/">Go Back</a>
+    </div>
+</body>
+</html>
